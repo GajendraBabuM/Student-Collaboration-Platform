@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration or Sign Up Form</title> 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: #000; /* Fallback black background */
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://i.pinimg.com/564x/b8/fa/9b/b8fa9bc74b796435a4e56ca9f116bdf7.jpg') no-repeat center center/cover;
+            filter: blur(3px); /* Reduced blur for better visibility */
+            z-index: -1; /* Keep the background behind the content */
+            opacity: 0.75; /* Increased opacity for better visibility */
+            animation: fadeInBackground 5s ease forwards;
+        }
+
+        @keyframes fadeInBackground {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 0.75;
+            }
+        }
+
+        .wrapper {
+            position: relative;
+            max-width: 430px;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.9); /* Slightly transparent dark background for the form */
+            padding: 34px;
+            border-radius: 6px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5); /* Darker shadow */
+            z-index: 1;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .wrapper h2 {
+            position: relative;
+            font-size: 22px;
+            font-weight: 600;
+            color: #ff4c4c; /* Red for the text */
+            animation: bounceIn 0.5s ease forwards;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            60% {
+                transform: translateY(10px);
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .wrapper h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 3px;
+            width: 28px;
+            border-radius: 12px;
+            background: #ff4c4c; /* Red underline */
+        }
+
+        .wrapper form {
+            margin-top: 30px;
+        }
+
+        .wrapper form .input-box {
+            height: 52px;
+            margin: 18px 0;
+        }
+
+        form .input-box input {
+            height: 100%;
+            width: 100%;
+            outline: none;
+            padding: 0 15px;
+            font-size: 17px;
+            font-weight: 400;
+            color: #fff; /* White text inside inputs */
+            background-color: #333; /* Darker background for input fields */
+            border: 1.5px solid #ff4c4c;
+            border-bottom-width: 2.5px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-box input:focus,
+        .input-box input:valid {
+            border-color: #ff4c4c;
+        }
+
+        form .policy {
+            display: flex;
+            align-items: center;
+        }
+
+        form h3 {
+            color: #ccc; /* Light gray text */
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .input-box.button input {
+            color: #fff;
+            letter-spacing: 1px;
+            border: none;
+            background: #ff4c4c; /* Red for buttons */
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .input-box.button input:hover {
+            background: #e60000; /* Darker red on hover */
+            transform: scale(1.05);
+        }
+
+        form .text h3 {
+            color: #ccc; /* Light gray for bottom text */
+            width: 100%;
+            text-align: center;
+        }
+
+        form .text h3 a {
+            color: #ff4c4c;
+            text-decoration: none;
+        }
+
+        form .text h3 a:hover {
+            text-decoration: underline;
+        }
+
+        /* Back Button Styles */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px; /* Moved to the left */
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.3s ease, color 0.3s ease;
+            z-index: 2;
+            animation: popIn 0.5s ease forwards; /* Add entrance animation */
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.1); /* Slightly enlarge on hover */
+            color: #ff4c4c; /* Change text color on hover */
+        }
+
+        .back-button:active {
+            transform: scale(0.95); /* Slightly shrink on click */
+        }
+
+        @media (max-width: 740px) {
+            .wrapper {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+  <a href="first.html" class="back-button">Back</a> <!-- Back button -->
+
+  <div class="wrapper">
+    <h2>Registration</h2>
+    <form action="index.html">
+      <div class="input-box">
+        <input type="text" placeholder="Enter your name" required>
+      </div>
+      <div class="input-box">
+        <input type="text" placeholder="Enter your email" required>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Create password" required>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Confirm password" required>
+      </div>
+      <div class="policy">
+        <input type="checkbox" required>
+        <h3>I accept all terms & conditions</h3>
+      </div>
+      <div class="input-box button">
+        <input type="submit" value="Register Now">
+      </div>
+      <div class="text">
+        <h3>Already have an account? <a href="login.html">Login now</a></h3>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

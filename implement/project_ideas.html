@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #06beb6, #48b1bf);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full height */
+            flex-direction: column;
+            text-align: center;
+            position: relative; /* Make body a positioning context */
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: fade-in 1s ease-out;
+        }
+
+        /* Button Styling */
+        .category-button, .home-button {
+            padding: 15px 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6e7f, #ff9068); /* Gradient background */
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 10px 0;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .category-button:hover, .home-button:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-button:after, .home-button:after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+
+        .category-button:hover:after, .home-button:hover:after {
+            left: 100%;
+        }
+
+        /* Home Button Positioning */
+        .home-button {
+            position: absolute; /* Absolute positioning */
+            top: 20px; /* Distance from the top */
+            left: 20px; /* Distance from the left */
+        }
+
+        /* Animations */
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .category-button, .home-button {
+                font-size: 1.2em;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Home Button -->
+    <button class="home-button" onclick="location.href='index.html'">Home</button>
+    <h1>Categories</h1>
+    <button class="category-button" onclick="location.href='project_ideasedu.html'">Education</button>
+    <button class="category-button" onclick="location.href='project_ideasfinance.html'">Finance</button>
+    <button class="category-button" onclick="location.href='project_ideashealth.html'">Health</button>
+    <button class="category-button" onclick="location.href='project_ideastech.html'">Technology</button>
+    <button class="category-button" onclick="location.href='project_ideasenvir.html'">Environment</button>
+</body>
+
+</html>

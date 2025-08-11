@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Layout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        ::selection {
+            color: #000;
+            background: #fff;
+        }
+
+        nav {
+            position: fixed;
+            background: #1b1b1b;
+            width: 100%;
+            padding: 10px 0;
+            z-index: 12;
+        }
+
+        nav .menu {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .menu .logo a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 35px;
+            font-weight: 600;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            padding: 10px 20px;
+            background-color: #000;
+            box-sizing: border-box;
+        }
+
+        .img {
+            background: url('https://i.pinimg.com/564x/82/af/f1/82aff1ff43b7df943e218927e76bfd1d.jpg') no-repeat;
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden; /* Prevent overflow of floating elements */
+        }
+
+        .img::before {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            padding: 0 20px;
+            text-align: center;
+            opacity: 0; /* Start hidden for animation */
+            animation: fadeInUp 1s forwards; /* Animation for the center */
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translate(-50%, -60%);
+                opacity: 0; /* Start invisible */
+            }
+            to {
+                transform: translate(-50%, -50%);
+                opacity: 1; /* Fade in */
+            }
+        }
+
+        .center .title {
+            color: #fff;
+            font-size: 55px;
+            font-weight: 600;
+            position: relative;
+            animation: float 3s ease-in-out infinite; /* Floating animation */
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0); /* Start at original position */
+            }
+            50% {
+                transform: translateY(-15px); /* Move up */
+            }
+        }
+
+        .center .sub_title {
+            color: #fff;
+            font-size: 52px;
+            font-weight: 600;
+        }
+
+        .center .btns {
+            margin-top: 20px;
+        }
+
+        .center .btns button {
+            height: 55px;
+            width: 170px;
+            border-radius: 5px;
+            border: none;
+            margin: 0 10px;
+            border: 2px solid white;
+            font-size: 20px;
+            font-weight: 500;
+            padding: 0 10px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden; /* Prevent overflow of glow */
+        }
+
+        .btns button:first-child {
+            color: #fff;
+            background: none;
+        }
+
+        .btns button:first-child:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6); /* Glow effect */
+        }
+
+        .center .btns button:last-child {
+            background: white;
+            color: black;
+            transition: background-color 0.4s ease;
+        }
+
+        .center .btns button:last-child:hover {
+            background: #f39c12; /* Change background color on hover */
+            color: white; /* Change text color on hover */
+            box-shadow: 0 0 20px rgba(243, 156, 18, 0.6); /* Glow effect */
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="menu">
+            <div class="logo">
+                <a href="index.html">Student Project Collaboration Website</a>
+            </div>
+        </div>
+    </nav>
+    <div class="img"></div>
+    <div class="center">
+        <div class="title">Coming together is a beginning, staying together is progress, and working together is success</div>
+        <div class="sub_title"></div>
+        <div class="btns">
+            <button onclick="window.location.href='login.html';">Log in</button>
+            <button onclick="window.location.href='register.html';">Sign Up</button>
+        </div>
+    </div>
+</body>
+</html>

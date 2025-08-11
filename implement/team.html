@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1abc9c, #3498db);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 20px;
+            color: #f1c40f;
+            animation: bounce 2s infinite;
+        }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 members per row */
+            gap: 30px; /* Adds equal space between the team members */
+            width: 80%;
+            max-width: 1200px; /* Ensures content stays within a reasonable width */
+            margin-top: 30px;
+        }
+
+        .team-member {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            text-align: center;
+            padding: 10px; /* Reduced padding for smaller boxes */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            animation: fadeIn 2s ease-in-out;
+            width: 200px; /* Set a fixed width for smaller boxes */
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .team-member img {
+            border-radius: 50%;
+            width: 80px; /* Reduced image size */
+            height: 80px;
+            object-fit: cover;
+            margin-bottom: 10px; /* Reduced space below image */
+        }
+
+        .team-member h2 {
+            font-size: 1.2rem; /* Reduced font size for smaller boxes */
+            color: #f39c12;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            font-size: 0.9rem; /* Reduced font size for smaller text */
+            color: #ecf0f1;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Background Animation */
+        .crazy-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e74c3c, #8e44ad, #3498db, #f1c40f);
+            background-size: 400% 400%;
+            z-index: -1;
+            animation: crazy-bg 6s ease infinite;
+        }
+
+        @keyframes crazy-bg {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Responsiveness for smaller screens */
+        @media (max-width: 768px) {
+            .team-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 members per row for smaller screens */
+            }
+        }
+
+        @media (max-width: 500px) {
+            .team-container {
+                grid-template-columns: repeat(1, 1fr); /* 1 member per row for extra small screens */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Meet the Awesome Team!</h1>
+
+    <div class="team-container">
+        <div class="team-member">
+            <img src="https://media.istockphoto.com/id/610003972/vector/vector-businessman-black-silhouette-isolated.jpg?s=612x612&w=0&k=20&c=Iu6j0zFZBkswfq8VLVW8XmTLLxTLM63bfvI6uXdkacM=" alt="Team Member 1">
+            <h2>John Doe</h2>
+            <p>Lead Developer</p>
+        </div>
+
+        <div class="team-member">
+            <img src="https://media.istockphoto.com/id/610003972/vector/vector-businessman-black-silhouette-isolated.jpg?s=612x612&w=0&k=20&c=Iu6j0zFZBkswfq8VLVW8XmTLLxTLM63bfvI6uXdkacM=" alt="Team Member 2">
+            <h2>Jane Smith</h2>
+            <p>UI/UX Designer</p>
+        </div>
+
+        <div class="team-member">
+            <img src="https://media.istockphoto.com/id/610003972/vector/vector-businessman-black-silhouette-isolated.jpg?s=612x612&w=0&k=20&c=Iu6j0zFZBkswfq8VLVW8XmTLLxTLM63bfvI6uXdkacM=" alt="Team Member 3">
+            <h2>Mike Lee</h2>
+            <p>Backend Engineer</p>
+        </div>
+
+        <div class="team-member">
+            <img src="https://media.istockphoto.com/id/610003972/vector/vector-businessman-black-silhouette-isolated.jpg?s=612x612&w=0&k=20&c=Iu6j0zFZBkswfq8VLVW8XmTLLxTLM63bfvI6uXdkacM=" alt="Team Member 4">
+            <h2>Lisa Wong</h2>
+            <p>AI Specialist</p>
+        </div>
+
+        <div class="team-member">
+            <img src="https://media.istockphoto.com/id/610003972/vector/vector-businessman-black-silhouette-isolated.jpg?s=612x612&w=0&k=20&c=Iu6j0zFZBkswfq8VLVW8XmTLLxTLM63bfvI6uXdkacM=" alt="Team Member 5">
+            <h2>Tom Harris</h2>
+            <p>Project Manager</p>
+        </div>
+    </div>
+
+    <div class="crazy-bg"></div>
+
+</body>
+</html>

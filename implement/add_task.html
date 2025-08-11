@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #06beb6, #48b1bf);
+            color: #333;
+        }
+
+        header {
+            padding: 10px;
+            text-align: center;
+            color: #fff;
+            border-bottom: 3px solid #eeeeee;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: #333;
+            animation: slide-in 0.5s ease-out;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px #48b1bf;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            background: #48b1bf;
+        }
+
+        nav a:hover {
+            background: #06beb6;
+        }
+
+        /* Form Section Styling */
+        section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Center the section vertically */
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            animation: bounce-in 1s ease-out;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 80%;
+            max-width: 400px; /* Restrict form width */
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        form:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            font-size: 1.2em;
+            color: #333;
+            margin: 15px 0 5px;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
+            padding: 10px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #48b1bf;
+            box-shadow: 0 0 5px rgba(72, 177, 191, 0.5); /* Focus shadow */
+        }
+
+        /* Submit Button Styling */
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6e7f, #ff9068); /* Gradient background */
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            outline: none;
+            letter-spacing: 1px; /* Added letter spacing */
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05); /* Slight lift and scale effect */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        button:after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+
+        button:hover:after {
+            left: 100%;
+        }
+
+        /* Animations */
+        @keyframes slide-in {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            section {
+                width: 90%;
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Add New Task</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="project_ideas.html">Project Ideas</a>
+            <a href="first.html">Logout</a>
+        </nav>
+    </header>
+
+    <section>
+        <form action="taskcomp.html" method="post" enctype="multipart/form-data">
+            <label for="task_name">Task Name:</label>
+            <input type="text" name="task_name" id="task_name" required>
+
+            <label for="due_date">Due Date:</label>
+            <input type="date" name="due_date" id="due_date" required>
+
+            <label for="category">Category:</label>
+            <select name="category" id="category" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="education">Education</option>
+                <option value="finance">Finance</option>
+                <option value="health">Health</option>
+                <option value="technology">Technology</option>
+                <option value="environment">Environment</option>
+            </select>
+
+            <label for="description">Description:</label>
+            <textarea name="description" id="description" rows="4" required></textarea>
+
+            <label for="image_cover">Image Cover:</label>
+            <input type="file" name="image_cover" id="image_cover" accept="image/*" required>
+
+            <button type="submit">Add Task</button>
+        </form>
+    </section>
+</body>
+
+</html>

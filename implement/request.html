@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Join Requests</title>
+  <style>
+    /* General body styling */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #333;
+      overflow: hidden;
+      position: relative;
+      cursor: none; /* Hide the default cursor */
+    }
+
+    /* Glitch effect for header */
+    @keyframes glitch {
+      0% { text-shadow: 0 0; }
+      20% { text-shadow: 2px 0 red, -2px 0 blue; }
+      40% { text-shadow: -2px 0 red, 2px 0 blue; }
+      60% { text-shadow: 0 2px red, 0 -2px blue; }
+      80% { text-shadow: -2px 2px red, 2px -2px blue; }
+      100% { text-shadow: 0 0; }
+    }
+
+    /* Container for the form table */
+    .container {
+      width: 80%;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    /* Glitch title */
+    h1 {
+      text-align: center;
+      color: #ff5e62;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+      letter-spacing: 1px;
+      position: relative;
+      animation: glitch 3s infinite;
+    }
+
+    /* Styling the Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #ff5e62;
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    tr {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    tr:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Button styling with ripple effect */
+    .actions button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1em;
+      color: white;
+      background-color: #ff5e62;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .actions button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s ease, height 0.4s ease;
+    }
+
+    .actions button:hover::after {
+      width: 200%;
+      height: 500%;
+    }
+
+    /* Floating shapes that respond to cursor movement */
+    .floating-shape {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .floating-shape:nth-child(1) {
+      top: -50px;
+      left: -50px;
+    }
+
+    .floating-shape:nth-child(2) {
+      bottom: -80px;
+      right: -80px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Glow trail for cursor */
+    .cursor {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      position: absolute;
+      pointer-events: none;
+      box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.8);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Cursor-following glowing trail */
+    .cursor-trail {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      position: absolute;
+      pointer-events: none;
+      box-shadow: 0 0 8px 3px rgba(255, 255, 255, 0.5);
+      animation: trail-fade 1s forwards;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes trail-fade {
+      to {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .container {
+        width: 95%;
+      }
+      th, td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div> <!-- Main glowing cursor -->
+  
+  <div class="container">
+    <h1>Team Join Requests</h1>
+    
+    <div class="floating-shape"></div> <!-- Floating Shape 1 -->
+    <div class="floating-shape"></div> <!-- Floating Shape 2 -->
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Reason for Joining</th>
+          <th>Experience (Years)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>John Doe</td>
+          <td>johndoe@example.com</td>
+          <td>Developer</td>
+          <td>I am passionate about coding and want to contribute to the project.</td>
+          <td>5</td>
+          <td class="actions">
+            <button class="accept-btn">Accept</button>
+            <button class="reject-btn">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Jane Smith</td>
+          <td>janesmith@example.com</td>
+          <td>Designer</td>
+          <td>I have strong design skills and want to help improve the UI.</td>
+          <td>3</td>
+          <td class="actions">
+            <button class="accept-btn">Accept</button>
+            <button class="reject-btn">Reject</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Script for cursor tracking and trail effect -->
+  <script>
+    document.addEventListener('mousemove', function (e) {
+      const cursor = document.getElementById('cursor');
+      cursor.style.left = e.pageX + 'px';
+      cursor.style.top = e.pageY + 'px';
+      
+      const trail = document.createElement('div');
+      trail.className = 'cursor-trail';
+      document.body.appendChild(trail);
+      trail.style.left = e.pageX + 'px';
+      trail.style.top = e.pageY + 'px';
+      
+      setTimeout(() => {
+        trail.remove();
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>

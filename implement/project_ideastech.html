@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Ideas</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #06beb6, #48b1bf); /* Background gradient */
+            color: #333;
+        }
+
+        header {
+            padding: 10px;
+            text-align: center;
+            color: #fff;
+            border-bottom: 3px solid #eeeeee;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: #333; /* Dark background */
+            animation: slide-in 0.5s ease-out; /* Header animation */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em; /* Font size */
+            letter-spacing: 2px;
+            text-shadow: 2px 2px #48b1bf;
+        }
+
+        nav {
+            margin: 15px 0;
+        }
+
+        /* Navigation Button Styles */
+        nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #fff;
+            background: #ff6e7f; /* Button background color */
+            border: none;
+            border-radius: 30px;
+            text-decoration: none; /* Remove underline */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a:hover {
+            background: #ff9068; /* Hover effect */
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 50px;
+            text-align: center;
+            margin: 50px auto;
+            width: 80%;
+            max-width: 800px;
+            animation: fade-in 1s ease-out; /* Fade in animation */
+            border: 3px solid #fff;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: #fff; /* White background for the section */
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 1em;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        button[type="submit"] {
+            padding: 10px 15px;
+            font-size: 1em;
+            color: #fff;
+            background: #ff6e7f; /* Button background color */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: #ff9068; /* Hover effect */
+        }
+
+        .project-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .project-item {
+            background: #f9f9f9;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px;
+            text-align: left;
+            width: 300px; /* Fixed width for project items */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: scale(1.05);
+        }
+
+        .project-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        p {
+            font-size: 1em;
+            margin-bottom: 10px;
+            color: #666; /* Description text color */
+        }
+
+        a {
+            display: inline-block;
+            padding: 8px 12px;
+            font-size: 1em;
+            font-weight: bold;
+            color: #fff;
+            background: #ff6e7f; /* Button background color */
+            border-radius: 5px;
+            text-decoration: none; /* Remove underline */
+            transition: background 0.3s ease;
+        }
+
+        a:hover {
+            background: #ff9068; /* Hover effect */
+        }
+
+        /* Animations */
+        @keyframes slide-in {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade-in {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            section {
+                width: 90%;
+                padding: 20px;
+            }
+
+            .project-item {
+                width: 100%; /* Full width on smaller screens */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Project Ideas in Technology</h1>
+        <nav>
+            <a href="dashboard.html">Back to Dashboard</a> <!-- Back to Dashboard -->
+            <a href="first.html">Logout</a>
+        </nav>
+    </header>
+    <section>
+        <form action="search_ideas.php" method="GET">
+            <input type="text" name="search" placeholder="Search for a project idea...">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="project-list">
+            <div class="project-item">
+                <img src="https://png.pngtree.com/background/20230422/original/pngtree-frontier-background-of-aesthetic-science-and-technology-picture-image_2454244.jpg" alt="Technology Project">
+                <h3>AI-powered Student Collaboration Platform</h3>
+                <p>A platform that uses AI to assign and prioritize tasks among students.</p>
+                <a href="project_detail.html">View Details</a>
+            </div>
+            <div class="project-item">
+                <img src="https://media.licdn.com/dms/image/D5612AQHKmm_Xy2qVNw/article-cover_image-shrink_720_1280/0/1699852121767?e=2147483647&v=beta&t=RcaAV5WzCT6yVJ8N9em7xjKEHWH95UjAaBdCjeZSU6k" alt="Healthcare Project">
+                <h3>Smart Home Automation System</h3>
+                <p>Build a system that allows users to control home appliances via a mobile app or voice commands using IoT devices (like Arduino or Raspberry Pi).</p>
+                <a href="project_detail.html">View Details</a>
+            </div>
+            <!-- New Project 1 -->
+            <div class="project-item">
+                <img src="https://www.shutterstock.com/shutterstock/photos/2128036841/display_1500/stock-vector--s-retro-vaporwave-aesthetics-digital-screen-user-interface-cute-old-computer-ui-elements-2128036841.jpg" alt="Blockchain Project">
+                <h3>Decentralized Voting System</h3>
+                <p>A blockchain-based system to ensure transparency and security in voting processes.</p>
+                <a href="project_detail.html">View Details</a>
+            </div>
+            <!-- New Project 2 -->
+            <div class="project-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgGi4NXSQTM5FdZ8fwdepETjR7pla-B7xcKg&s" alt="Augmented Reality Project">
+                <h3>Augmented Reality Learning Tool</h3>
+                <p>An educational tool that uses AR to enhance the learning experience through interactive simulations.</p>
+                <a href="project_detail.html">View Details</a>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
